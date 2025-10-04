@@ -1,0 +1,30 @@
+/* Minimal extras beyond Tailwind */
+:root { --radius: 1.25rem; }
+.card { background: rgba(15, 23, 42, 0.7); border: 1px solid #334155; border-radius: var(--radius); padding: 1rem; }
+.card-title { font-weight: 700; font-size: 1.125rem; }
+.card-sub { color: #94a3b8; font-size: .9rem; }
+.tab-btn { background: rgba(15,23,42,.7); border: 1px solid #334155; border-radius: var(--radius); padding: .75rem; font-weight: 600; }
+.tab-btn.active { outline: 2px solid #6366f1; background: rgba(99,102,241,.08); }
+.section-header { font-weight:700; }
+.btn { background: linear-gradient(135deg,#6366f1,#a855f7); border: none; color: white; padding: .6rem .9rem; border-radius: .9rem; font-weight: 700; }
+.btn:hover { filter: brightness(1.05); }
+.btn-outline { border: 1px solid #475569; padding: .55rem .9rem; border-radius: .9rem; }
+.btn-sm { border: 1px solid #475569; padding: .3rem .5rem; border-radius: .6rem; font-size: .85rem; }
+.select { background: transparent; border: 1px solid #475569; padding: .45rem .6rem; border-radius: .7rem; }
+.rule { margin-top: .4rem; border: 1px dashed #475569; border-radius: .8rem; padding: .6rem .8rem; }
+.summary { background: rgba(99,102,241,.08); padding: .8rem; border-radius: .9rem; border: 1px solid #4f46e5; }
+.summary .label { color: #c7d2fe; font-size: .8rem; }
+.summary .value { font-size: 1.2rem; font-weight: 800; }
+.choice { display:flex; align-items:center; justify-content:space-between; gap:.6rem; border:1px solid #334155; border-radius:.9rem; padding:.55rem .7rem; background:rgba(2,6,23,.35); }
+.choice .meta { font-size:.8rem; color:#94a3b8; }
+.choice img { width:72px; height:56px; object-fit:cover; border-radius:.6rem; border:1px solid #334155; }
+.exercise { border:1px solid #334155; border-radius: var(--radius); padding: .9rem; background: rgba(2,6,23,.35); }
+.exercise h4 { font-weight:700; font-size:1.05rem; }
+.exercise .chips span { font-size:.8rem; border:1px solid #475569; padding:.15rem .5rem; border-radius:.6rem; margin-inline-start:.3rem; }
+.exercise a { text-decoration: underline; }
+.timer-blink { animation: blink 1s steps(2, start) infinite; }
+@keyframes blink { to { visibility: hidden; } }
+.light body { background: #f8fafc; color: #0f172a; }
+.light .card, .light .tab-btn { background:#fff; border-color:#e2e8f0; }
+.light .summary { background:#eef2ff; border-color:#4f46e5; }
+.light .rule { border-color:#cbd5e1; }

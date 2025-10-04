@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>תוכנית אימונים ותזונה – רובי</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="./style.css">
+  <meta name="theme-color" content="#0f172a">
+</head>
+<body class="bg-slate-900 text-slate-100 font-[Heebo]">
+  <div class="max-w-3xl mx-auto p-4 md:p-6">
+    <!-- Header -->
+    <header class="flex items-center justify-between sticky top-0 z-30 bg-slate-900/70 backdrop-blur-md rounded-2xl px-4 py-3 border border-slate-700">
+      <div class="flex items-center gap-3">
+        <div class="h-10 w-10 rounded-2xl bg-gradient-to-br from-indigo-500 to-fuchsia-500 shadow-lg"></div>
+        <div>
+          <h1 class="text-xl md:text-2xl font-bold">תוכנית אימונים ותזונה – רובי</h1>
+          <p class="text-slate-400 text-sm -mt-1">פרקטי • אסתטי • מותאם לאייפון 16 Pro</p>
+        </div>
+      </div>
+      <button id="themeToggle" class="px-3 py-2 rounded-xl border border-slate-700 hover:bg-slate-800 text-sm">מצב כהה/בהיר</button>
+    </header>
+
+    <!-- Nav Tabs -->
+    <nav class="mt-5 grid grid-cols-2 gap-3">
+      <button data-tab="nutrition" class="tab-btn active">תפריט תזונה</button>
+      <button data-tab="workout" class="tab-btn">תוכנית אימונים</button>
+    </nav>
+
+    <!-- NUTRITION TAB -->
+    <section id="nutrition" class="tab-section mt-5 space-y-6">
+      <!-- Daily Tracker & Free Calories -->
+      <div class="card">
+        <div class="flex items-center justify-between gap-3">
+          <div>
+            <h2 class="card-title">יומן יומי</h2>
+            <p class="card-sub">סמנו מה בחרתם, נעקוב אחרי חלבון/פחמימה וקלוריות חופשיות</p>
+          </div>
+          <div class="text-right">
+            <div class="text-sm text-slate-400">קלוריות חופשיות שנצברו</div>
+            <div class="text-2xl font-bold"><span id="freeCal">0</span> קל׳</div>
+          </div>
+        </div>
+        <div class="mt-3 flex gap-2">
+          <button id="add150" class="btn">+150 קל׳</button>
+          <button id="resetFree" class="btn-outline">איפוס</button>
+        </div>
+      </div>
+
+      <!-- Lunch -->
+      <div class="card">
+        <h3 class="card-title">ארוחת צהריים (3+ שעות מהקימה)</h3>
+        <div class="mt-3 grid gap-3">
+          <div class="grid md:grid-cols-2 gap-3">
+            <div>
+              <h4 class="section-header">חלבון</h4>
+              <div id="lunchProtein" class="choices"></div>
+            </div>
+            <div>
+              <h4 class="section-header">ירקות ירוקים</h4>
+              <p class="text-sm text-slate-400">450 גרם: שעועית ירוקה, מלפפון, חסה, פטריות, קישוא, תרד, אספרגוס</p>
+              <label class="inline-flex items-center gap-2 mt-2">
+                <input type="checkbox" id="lunchVeg" class="accent-indigo-500 scale-125">
+                <span>סימנתי 450 גרם ירוק</span>
+              </label>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dinner -->
+      <div class="card">
+        <h3 class="card-title">ארוחת ערב</h3>
+        <div class="grid md:grid-cols-2 gap-3 mt-3">
+          <div>
+            <h4 class="section-header">חלבון</h4>
+            <div id="dinnerProtein" class="choices"></div>
+          </div>
+          <div>
+            <h4 class="section-header">פחמימה</h4>
+            <div id="dinnerCarb" class="choices"></div>
+            <div class="mt-3">
+              <h4 class="section-header">ירקות בכל הצבעים</h4>
+              <label class="inline-flex items-center gap-2 mt-2">
+                <input type="checkbox" id="dinnerVeg" class="accent-indigo-500 scale-125">
+                <span>סימנתי 270 גרם</span>
+              </label>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Post-workout Special -->
+      <div class="card">
+        <h3 class="card-title">ארוחת ערב חד-שבועית אחרי אימון כוח</h3>
+        <ol class="list-decimal pr-5 text-sm text-slate-300 space-y-1">
+          <li>קפה חזק 30 דק׳ לפני אימון</li>
+          <li>לאכול שעה אחרי האימון או עד השינה</li>
+        </ol>
+        <div class="grid md:grid-cols-2 gap-3 mt-3">
+          <div>
+            <h4 class="section-header">חלבון (בחר/י אחד)</h4>
+            <div id="pwProtein" class="choices"></div>
+          </div>
+          <div>
+            <h4 class="section-header">עמסת פחמימה (בחר/י אחד)</h4>
+            <div id="pwCarb" class="choices"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Rules -->
+      <div class="card">
+        <h3 class="card-title">כללים חשובים</h3>
+        <details class="rule"><summary>150 קל׳ חופשיות כל ערב (ניתן לצבור)</summary><p>דוגמאות: 4 קוביות שוקולד, 300 גרם אבטיח, 20 שקדים...</p></details>
+        <details class="rule"><summary>משקלי בשר ודגים לפני בישול; פחמימה אחרי בישול (חוץ מתפו״א)</summary></details>
+        <details class="rule"><summary>שתייה זירו/קפה/תה ללא סוכר – חופשי</summary></details>
+        <details class="rule"><summary>שמן – ספריי דק בלבד; לא מטוגן/ללא שמן בסלט</summary></details>
+        <details class="rule"><summary>ירקות אסורים</summary><p>כרובית, ברוקולי, קולורבי, לפת, צנון, צנונית, סלק, שומר, כרוב לבן/סגול/ניצנים, קייל.</p></details>
+        <details class="rule"><summary>אסורים נוספים</summary><p>אבוקדו, שעועית לבנה, אפונה, תירס, בורגול, קינואה, בטטה, אגוזים, זיתים, חומוס, טחינה.</p></details>
+        <details class="rule"><summary>רטבים</summary><p>כף אחת: קטשופ קל (50% סוכר), מיוקל, סויה, חרדל.</p></details>
+        <details class="rule"><summary>אלכוהול</summary><p>רק בימים ללא אימון משקולות. עד 300 מ״ל 40% בשבוע או בקבוק יין (פחות מומלץ).</p></details>
+        <details class="rule"><summary>נשנושים מותרים אם רעבים</summary><p>פטריות, מלפפונים חמוצים, לבבות דקל; או חלבון רזה נוסף.</p></details>
+        <details class="rule"><summary>סקיני פסטה</summary><p>ללא מגבלה (ללא תוספת שיבולת שועל).</p></details>
+        <details class="rule"><summary>חלופות כשאימון בבוקר/קמים מוקדם</summary><p>ניתן להחליף בין ארוחות בהתאם להערות בתוכנית.</p></details>
+      </div>
+
+      <!-- Summary -->
+      <div class="card">
+        <h3 class="card-title">סיכום יומי</h3>
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+          <div class="summary">
+            <div class="label">חלבון (גר׳)</div>
+            <div id="sumProtein" class="value">0</div>
+          </div>
+          <div class="summary">
+            <div class="label">פחמימה (גר׳)</div>
+            <div id="sumCarb" class="value">0</div>
+          </div>
+          <div class="summary">
+            <div class="label">ארוחות שסומנו</div>
+            <div id="sumMeals" class="value">0/3</div>
+          </div>
+          <div class="summary">
+            <div class="label">סטטוס</div>
+            <div id="sumStatus" class="value">—</div>
+          </div>
+        </div>
+        <div class="mt-4 flex gap-2">
+          <button id="saveDay" class="btn">שמור יום</button>
+          <button id="resetDay" class="btn-outline">איפוס יום</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- WORKOUT TAB -->
+    <section id="workout" class="tab-section hidden mt-5 space-y-6">
+      <!-- Mode -->
+      <div class="card">
+        <div class="flex items-center justify-between gap-3">
+          <div>
+            <h2 class="card-title">אימון כוח • חימום ופרוטוקול</h2>
+            <p class="card-sub">אימון ראשון – חצי מכמות הסטים; עבודה לכשל; פירמידה הפוכה; התקדמות משקל כשהאפשר</p>
+          </div>
+          <select id="mode" class="select">
+            <option value="starter">אימון ראשון (חצי סטים)</option>
+            <option value="full">אימון מלא</option>
+          </select>
+        </div>
+        <div class="grid md:grid-cols-3 gap-3 mt-3">
+          <div class="tip">
+            <h4>חימום מתקדם</h4>
+            <p>שריר גדול (חזה/גב/רגליים): 40% ×10 • 60% ×5 • 85% ×2</p>
+          </div>
+          <div class="tip">
+            <h4>מנוחות</h4>
+            <p>6 חזרות: 2:00 • 8–12: 1:30 • 15+: 0:45</p>
+          </div>
+          <div class="tip">
+            <h4>טיימר מנוחה</h4>
+            <div class="flex gap-2 mt-2">
+              <button class="btn-sm" data-timer="45">45ש׳</button>
+              <button class="btn-sm" data-timer="90">90ש׳</button>
+              <button class="btn-sm" data-timer="120">120ש׳</button>
+            </div>
+            <div id="timer" class="text-2xl font-bold mt-1">00:00</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Exercises -->
+      <div id="exercises" class="space-y-4"></div>
+
+      <!-- Save / Reset -->
+      <div class="card">
+        <div class="flex items-center gap-2">
+          <button id="saveWorkout" class="btn">שמור אימון</button>
+          <button id="resetWorkout" class="btn-outline">איפוס אימון</button>
+        </div>
+      </div>
+    </section>
+
+    <footer class="py-10 text-center text-slate-500">
+      נבנה באהבה לרובי • שמרי למסך הבית ב-iPhone דרך שיתוף → Add to Home Screen
+    </footer>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
